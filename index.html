@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Técnico</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: #2a3045;
+    --accent: #4af0a0;
+    --accent2: #4a9fff;
+    --danger: #ff6b6b;
+    --text: #e8eaf2;
+    --text-muted: #7a82a0;
+    --done-bg: #1a2a20;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #12161f 0%, #1a2035 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-left h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .header-left h1 span {
+    color: var(--accent);
+  }
+
+  .header-left p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .badge-date {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+
+  .progress-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .progress-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .progress-count span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  /* TASKS */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .task-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .task-item:active { transform: scale(0.99); }
+
+  .task-item:hover { border-color: #3a4060; background: var(--surface2); }
+
+  .task-item.done {
+    background: var(--done-bg);
+    border-color: #1f3a2a;
+  }
+
+  .task-item.done .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  /* CUSTOM CHECKBOX */
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    background: transparent;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .task-item.done .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .check-icon {
+    display: none;
+  }
+
+  .task-item.done .check-icon {
+    display: block;
+  }
+
+  .check-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .task-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--text);
+    transition: color 0.2s;
+    flex: 1;
+  }
+
+  /* SPECIAL TAG */
+  .task-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #1e2a40;
+    color: var(--accent2);
+    border: 1px solid #2a3a60;
+    padding: 2px 7px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* FINALIZE BUTTON */
+  .btn-finalize {
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius);
+    border: none;
+    background: linear-gradient(135deg, #2adf88 0%, #20c5f5 100%);
+    color: #0a1a10;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 24px rgba(42, 223, 136, 0.2);
+  }
+
+  .btn-finalize:hover {
+    opacity: 0.92;
+    box-shadow: 0 6px 30px rgba(42, 223, 136, 0.32);
+  }
+
+  .btn-finalize:active { transform: scale(0.99); opacity: 0.88; }
+
+  .btn-finalize:disabled {
+    background: var(--surface2);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* HISTORY */
+  .history-section { margin-top: 8px; }
+
+  .history-empty {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .history-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .history-date {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .history-score {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(74, 240, 160, 0.1);
+    border: 1px solid rgba(74, 240, 160, 0.2);
+    padding: 2px 10px;
+    border-radius: 100px;
+  }
+
+  .history-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .history-tag {
+    font-size: 0.72rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 3px 9px;
+    color: var(--text-muted);
+  }
+
+  /* CLEAR HISTORY */
+  .btn-clear {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 12px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-clear:hover { border-color: var(--danger); color: var(--danger); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--accent);
+    color: #0a1a10;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 12px 22px;
+    border-radius: 100px;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(74, 240, 160, 0.3);
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* SEPARATOR */
+  .sep {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+    border: none;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <h1>⚙️ Check<span>List</span> Técnico</h1>
+      <p>Assistência de Informática — Estagiário</p>
+    </div>
+    <div class="badge-date" id="headerDate"></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <span class="progress-label">Progresso do Dia</span>
+      <span class="progress-count" id="progressCount">0 <span>/ 11 tarefas</span></span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- TASKS -->
+  <p class="section-title">📋 Tarefas do Dia</p>
+  <div class="task-list" id="taskList"></div>
+
+  <button class="btn-finalize" id="btnFinalize" onclick="finalizarDia()">
+    ✅ Finalizar Dia
+  </button>
+
+  <hr class="sep">
+
+  <!-- HISTORY -->
+  <p class="section-title">🗂 Histórico de Atividades</p>
+  <div class="history-section" id="historySect"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const TASKS = [
+    { id: 1, text: "Varrer o chão (passar pano se houver manchas)", tag: null },
+    { id: 2, text: "Passar pano e álcool nas bancadas (esfregar se tiver manchas)", tag: null },
+    { id: 3, text: "Limpar o pó das estantes e prateleiras", tag: null },
+    { id: 4, text: "Retirar os lixos (comum e reciclável)", tag: null },
+    { id: 5, text: "Verificar se há louça para lavar na copa/cozinha", tag: null },
+    { id: 6, text: "Manter as bancadas organizadas (apenas o que está em uso)", tag: null },
+    { id: 7, text: "Organizar o armário de insumos (pastas, sprays, conectores)", tag: null },
+    { id: 8, text: "Manter setor de descartes eletrônicos organizado e identificado", tag: null },
+    { id: 9, text: "Levar caixas vazias para o estoque e mantê-las organizadas", tag: null },
+    { id: 10, text: "Testar impressoras que estão prontas", tag: "Ter & Qui" },
+    { id: 11, text: "Organizar cabos de teste e fontes de bancada", tag: null },
+  ];
+
+  const STORAGE_DONE = 'checklist_done_v2';
+  const STORAGE_HIST = 'checklist_hist_v2';
+
+  function getDone() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_DONE)) || []; } catch { return []; }
+  }
+  function saveDone(arr) { localStorage.setItem(STORAGE_DONE, JSON.stringify(arr)); }
+  function getHistory() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_HIST)) || []; } catch { return []; }
+  }
+  function saveHistory(arr) { localStorage.setItem(STORAGE_HIST, JSON.stringify(arr)); }
+
+  function formatDate(d) {
+    return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+  function formatDateShort(d) {
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+  function formatTime(d) {
+    return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // Header date
+  document.getElementById('headerDate').textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
+  function renderTasks() {
+    const done = getDone();
+    const list = document.getElementById('taskList');
+    list.innerHTML = '';
+
+    TASKS.forEach(task => {
+      const isDone = done.includes(task.id);
+      const item = document.createElement('div');
+      item.className = 'task-item' + (isDone ? ' done' : '');
+      item.onclick = () => toggleTask(task.id);
+      item.innerHTML = `
+        <div class="check-box">
+          <span class="check-icon">
+            <svg viewBox="0 0 12 10" fill="none">
+              <path d="M1 5L4.5 8.5L11 1.5" stroke="#0a1a10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <span class="task-text">${task.text}</span>
+        ${task.tag ? `<span class="task-tag">${task.tag}</span>` : ''}
+      `;
+      list.appendChild(item);
+    });
+
+    updateProgress(done.length);
+  }
+
+  function updateProgress(count) {
+    const total = TASKS.length;
+    document.getElementById('progressCount').innerHTML = `${count} <span>/ ${total} tarefas</span>`;
+    document.getElementById('progressBar').style.width = `${(count / total) * 100}%`;
+    document.getElementById('btnFinalize').disabled = count === 0;
+  }
+
+  function toggleTask(id) {
+    let done = getDone();
+    if (done.includes(id)) {
+      done = done.filter(x => x !== id);
+    } else {
+      done.push(id);
+    }
+    saveDone(done);
+    renderTasks();
+  }
+
+  function finalizarDia() {
+    const done = getDone();
+    if (done.length === 0) return;
+
+    const now = new Date();
+    const hist = getHistory();
+
+    const doneTasks = TASKS.filter(t => done.includes(t.id)).map(t => t.text);
+    hist.unshift({
+      date: formatDateShort(now),
+      time: formatTime(now),
+      done: doneTasks,
+      total: TASKS.length
+    });
+
+    saveHistory(hist);
+    saveDone([]);
+    renderTasks();
+    renderHistory();
+    showToast(`Dia finalizado! ${doneTasks.length}/${TASKS.length} tarefas concluídas 🎉`);
+  }
+
+  function renderHistory() {
+    const hist = getHistory();
+    const sect = document.getElementById('historySect');
+    sect.innerHTML = '';
+
+    if (hist.length === 0) {
+      sect.innerHTML = `<div class="history-empty">Nenhum histórico ainda.<br>Finalize o dia para registrar suas atividades.</div>`;
+      return;
+    }
+
+    hist.forEach((entry, i) => {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+      const tagsHtml = entry.done.map(t => `<span class="history-tag">${t}</span>`).join('');
+      div.innerHTML = `
+        <div class="history-header">
+          <span class="history-date">📅 ${entry.date} às ${entry.time}</span>
+          <span class="history-score">${entry.done.length}/${entry.total}</span>
+        </div>
+        <div class="history-tasks">${tagsHtml}</div>
+      `;
+      sect.appendChild(div);
+    });
+
+    // Clear button
+    const btn = document.createElement('button');
+    btn.className = 'btn-clear';
+    btn.textContent = '🗑 Limpar histórico';
+    btn.onclick = () => {
+      if (confirm('Tem certeza que deseja apagar todo o histórico?')) {
+        saveHistory([]);
+        renderHistory();
+        showToast('Histórico apagado.');
+      }
+    };
+    sect.appendChild(btn);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // Init
+  renderTasks();
+  renderHistory();
+</script>
+</body>
+</html>
